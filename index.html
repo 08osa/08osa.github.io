@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth dark">
+<html lang="en" dir="ltr" class="scroll-smooth dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Eng. Osama Almaliki | Electrical & Embedded Systems Engineer</title>
   <meta name="description" content="Portfolio of Eng. Osama Almaliki - SCE-Accredited Electrical Engineer specializing in LV/MCC Panels, Intelligent Automation, and Embedded AI Systems." />
   
+  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -34,8 +35,22 @@
       }
     }
   </script>
+
+  <!-- Google Fonts for Arabic & English Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
+
   <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    html[dir="rtl"] body {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+    }
     .glass-card {
       background: rgba(15, 23, 42, 0.75);
       backdrop-filter: blur(12px);
@@ -44,33 +59,45 @@
     .glass-card:hover {
       border-color: rgba(52, 211, 153, 0.3);
     }
+    html[dir="rtl"] .rtl-flip {
+      transform: scaleX(-1);
+    }
   </style>
 </head>
-<body class="bg-dark-900 text-slate-200 font-sans antialiased selection:bg-brand-500 selection:text-white">
+<body class="bg-dark-900 text-slate-200 antialiased selection:bg-brand-500 selection:text-white">
 
+  <!-- Header Navigation -->
   <header class="fixed top-0 left-0 right-0 z-50 glass-card border-b border-slate-800/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
       <a href="#" class="flex items-center gap-2 font-bold tracking-tight text-white group">
         <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-500 to-accent-500 flex items-center justify-center text-dark-900 font-extrabold text-sm">OA</span>
-        <span class="text-slate-100 group-hover:text-brand-400 transition-colors">Eng. Osama Almaliki</span>
+        <span class="text-slate-100 group-hover:text-brand-400 transition-colors" data-i18n="nav_brand">Eng. Osama Almaliki</span>
       </a>
 
       <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
-        <a href="#about" class="hover:text-brand-400 transition-colors">About</a>
-        <a href="#experience" class="hover:text-brand-400 transition-colors">Experience</a>
-        <a href="#projects" class="hover:text-brand-400 transition-colors">Projects</a>
-        <a href="#skills" class="hover:text-brand-400 transition-colors">Skills</a>
-        <a href="#credentials" class="hover:text-brand-400 transition-colors">Credentials</a>
+        <a href="#about" class="hover:text-brand-400 transition-colors" data-i18n="nav_about">About</a>
+        <a href="#experience" class="hover:text-brand-400 transition-colors" data-i18n="nav_experience">Experience</a>
+        <a href="#projects" class="hover:text-brand-400 transition-colors" data-i18n="nav_projects">Projects</a>
+        <a href="#skills" class="hover:text-brand-400 transition-colors" data-i18n="nav_skills">Skills</a>
+        <a href="#credentials" class="hover:text-brand-400 transition-colors" data-i18n="nav_credentials">Credentials</a>
       </nav>
 
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Language Switcher -->
+        <button id="lang-toggle" onclick="toggleLanguage()" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-dark-800 text-slate-200 border border-slate-700 hover:text-brand-400 hover:border-brand-500/40 transition-all">
+          <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+          <span id="lang-btn-text">العربية</span>
+        </button>
+
         <button onclick="downloadVCard()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-500/10 text-brand-400 border border-brand-500/30 hover:bg-brand-500 hover:text-dark-900 transition-all">
           <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
-          Save Contact
+          <span data-i18n="btn_save_contact">Save Contact</span>
         </button>
+
+        <!-- CV Button (Visible across all viewport sizes) -->
         <a href="assets/resume.pdf" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-700 hover:bg-slate-700 transition-all">
           <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
-          CV
+          <span data-i18n="btn_cv">CV</span>
         </a>
       </div>
     </div>
@@ -78,64 +105,67 @@
 
   <main class="pt-24 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24">
 
+    <!-- HERO SECTION -->
     <section id="about" class="pt-6 sm:pt-12">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <div class="lg:col-span-8 space-y-6">
           <div class="inline-flex flex-wrap items-center gap-2">
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-950/80 text-brand-400 border border-brand-500/40">
               <span class="w-2 h-2 rounded-full bg-brand-400 animate-pulse"></span>
-              SCE Accredited #1206480
+              <span data-i18n="badge_sce">SCE Accredited #1206480</span>
             </span>
             <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-sky-950/80 text-accent-400 border border-accent-500/40">
               <i data-lucide="award" class="w-3.5 h-3.5"></i>
-              First-Class Honors (GPA 4.82/5.0)
+              <span data-i18n="badge_honors">First-Class Honors (GPA 4.82/5.0)</span>
             </span>
             <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700">
               <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
-              Riyadh, KSA
+              <span data-i18n="badge_location">Riyadh, KSA</span>
             </span>
           </div>
 
           <div class="space-y-3">
             <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight">
-              Eng. Osama Abdulwahid <br />
-              <span class="bg-gradient-to-r from-brand-400 via-accent-400 to-indigo-400 bg-clip-text text-transparent">Almaliki</span>
+              <span data-i18n="hero_title_p1">Eng. Osama Abdulwahid</span> <br />
+              <span class="bg-gradient-to-r from-brand-400 via-accent-400 to-indigo-400 bg-clip-text text-transparent" data-i18n="hero_title_p2">Almaliki</span>
             </h1>
-            <p class="text-lg sm:text-xl font-medium text-slate-300">
+            <p class="text-lg sm:text-xl font-medium text-slate-300" data-i18n="hero_subtitle">
               Electrical Engineer | Automation, Power Infrastructure & Embedded Systems Specialist
             </p>
           </div>
 
-          <p class="text-slate-400 leading-relaxed text-base sm:text-lg max-w-3xl">
+          <p class="text-slate-400 leading-relaxed text-base sm:text-lg max-w-3xl" data-i18n="hero_desc">
             Specializing in the convergence of industrial power infrastructure and intelligent automation. Experienced in designing IEC-compliant low-voltage/MCC distribution panels, implementing power protection schemes, and engineering embedded AI control architectures. Proven track record delivering solutions spanning deep-learning translation pipelines, computer-vision autonomous platforms, and grid-connected PV systems.
           </p>
 
+          <!-- Quick Action Buttons -->
           <div class="flex flex-wrap gap-3 pt-2">
             <a href="https://wa.me/966531086102" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-brand-500 text-dark-900 hover:bg-brand-400 transition-all shadow-lg shadow-brand-500/20">
               <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
                 <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.97.54 1.78.818 2.796.819h.002c3.182 0 5.768-2.587 5.769-5.766.001-3.181-2.584-5.766-5.769-5.766zm3.376 8.21c-.14.394-.712.723-1.002.766-.279.043-.62.062-1.815-.433-1.423-.589-2.34-2.025-2.41-2.12-.072-.093-.578-.77-.578-1.468 0-.698.365-1.041.496-1.185.131-.144.286-.18.382-.18.096 0 .192.001.275.006.088.005.205-.033.32.245.12.288.408 1.002.445 1.076.037.075.061.163.013.26-.05.097-.075.158-.15.244-.075.086-.157.192-.224.258-.076.075-.155.157-.067.308.089.151.394.65 845 1.053.58.518 1.07.679 1.221.754.152.075.24.066.33-.038.09-.104.382-.444.484-.597.102-.152.204-.127.343-.076.14.051.884.417 1.036.493.152.076.253.114.29.177.038.064.038.37-.102.764z"/>
               </svg>
-              Chat on WhatsApp
+              <span data-i18n="btn_whatsapp">Chat on WhatsApp</span>
             </a>
             <a href="https://www.linkedin.com/in/eng-osamahalmaliki/" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-dark-700 hover:bg-slate-700 text-white border border-slate-600 transition-all">
               <svg class="w-4 h-4 fill-current text-sky-400" viewBox="0 0 24 24">
                 <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.45a1.64 1.64 0 1 0 0 3.28 1.64 1.64 0 0 0 0-3.28z"/>
               </svg>
-              LinkedIn
+              <span>LinkedIn</span>
             </a>
             <a href="https://github.com/08osa" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-dark-700 hover:bg-slate-700 text-white border border-slate-600 transition-all">
               <svg class="w-4 h-4 fill-current text-slate-200" viewBox="0 0 24 24">
                 <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/>
               </svg>
-              GitHub
+              <span>GitHub</span>
             </a>
             <button onclick="downloadVCard()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-dark-800 text-brand-400 border border-brand-500/40 hover:bg-brand-500/10 transition-all">
               <i data-lucide="user-check" class="w-4 h-4"></i>
-              Save vCard
+              <span data-i18n="btn_vcard">Save vCard</span>
             </button>
           </div>
         </div>
 
+        <!-- Visual Identity Avatar Card -->
         <div class="lg:col-span-4 flex justify-center">
           <div class="relative w-72 h-88 sm:w-80 sm:h-96 rounded-2xl p-1.5 bg-gradient-to-br from-brand-500/40 via-slate-700 to-accent-500/40 shadow-2xl">
             <div class="w-full h-full rounded-[14px] bg-dark-800 overflow-hidden relative group">
@@ -149,8 +179,8 @@
                 <div class="w-20 h-20 rounded-2xl bg-brand-500/10 border border-brand-500/30 flex items-center justify-center text-brand-400 mb-4">
                   <i data-lucide="cpu" class="w-10 h-10"></i>
                 </div>
-                <h3 class="text-lg font-bold text-white">Eng. Osama Almaliki</h3>
-                <p class="text-xs text-slate-400 mt-1">Electrical & Embedded Engineer</p>
+                <h3 class="text-lg font-bold text-white" data-i18n="nav_brand">Eng. Osama Almaliki</h3>
+                <p class="text-xs text-slate-400 mt-1" data-i18n="avatar_role">Electrical & Embedded Engineer</p>
                 <div class="mt-4 flex gap-2">
                   <span class="px-2 py-0.5 text-[10px] rounded bg-dark-700 border border-slate-600 text-slate-300">IEC 60947</span>
                   <span class="px-2 py-0.5 text-[10px] rounded bg-dark-700 border border-slate-600 text-slate-300">TensorFlow</span>
@@ -161,100 +191,105 @@
         </div>
       </div>
 
+      <!-- Core Impact Pillars -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-12">
         <div class="glass-card p-5 rounded-xl border border-slate-800 space-y-2">
           <div class="w-9 h-9 rounded-lg bg-emerald-500/10 border border-brand-500/30 flex items-center justify-center text-brand-400">
             <i data-lucide="zap" class="w-5 h-5"></i>
           </div>
-          <h3 class="text-base font-bold text-white">Power & LV Distribution</h3>
-          <p class="text-sm text-slate-400">MCC, ATS, and APFC design conforming to IEC 60947-2 standards, protection coordination, and FAT testing.</p>
+          <h3 class="text-base font-bold text-white" data-i18n="pillar1_title">Power & LV Distribution</h3>
+          <p class="text-sm text-slate-400 leading-relaxed" data-i18n="pillar1_desc">MCC, ATS, and APFC design conforming to IEC 60947-2 standards, protection coordination, and FAT testing.</p>
         </div>
         <div class="glass-card p-5 rounded-xl border border-slate-800 space-y-2">
           <div class="w-9 h-9 rounded-lg bg-sky-500/10 border border-accent-500/30 flex items-center justify-center text-accent-400">
             <i data-lucide="cpu" class="w-5 h-5"></i>
           </div>
-          <h3 class="text-base font-bold text-white">Embedded Systems & Robotics</h3>
-          <p class="text-sm text-slate-400">Autonomous edge navigation, UART/microcontroller pipelines, real-time PID controls, and sensory acquisition.</p>
+          <h3 class="text-base font-bold text-white" data-i18n="pillar2_title">Embedded Systems & Robotics</h3>
+          <p class="text-sm text-slate-400 leading-relaxed" data-i18n="pillar2_desc">Autonomous edge navigation, UART/microcontroller pipelines, real-time PID controls, and sensory acquisition.</p>
         </div>
         <div class="glass-card p-5 rounded-xl border border-slate-800 space-y-2">
           <div class="w-9 h-9 rounded-lg bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
             <i data-lucide="brain" class="w-5 h-5"></i>
           </div>
-          <h3 class="text-base font-bold text-white">Applied Edge & Vision AI</h3>
-          <p class="text-sm text-slate-400">BiLSTM and CNN architectures for sign language translation, low-latency image classification, and predictive optimization.</p>
+          <h3 class="text-base font-bold text-white" data-i18n="pillar3_title">Applied Edge & Vision AI</h3>
+          <p class="text-sm text-slate-400 leading-relaxed" data-i18n="pillar3_desc">BiLSTM and CNN architectures for sign language translation, low-latency image classification, and predictive optimization.</p>
         </div>
       </div>
     </section>
 
+    <!-- PROFESSIONAL EXPERIENCE -->
     <section id="experience" class="space-y-8">
       <div class="border-b border-slate-800 pb-4">
         <h2 class="text-2xl sm:text-3xl font-bold text-white flex items-center gap-2.5">
           <i data-lucide="briefcase" class="w-6 h-6 text-brand-400"></i>
-          Industrial & Professional Experience
+          <span data-i18n="exp_heading">Industrial & Professional Experience</span>
         </h2>
-        <p class="text-slate-400 text-sm mt-1">Field operations, panel engineering, testing, and lab leadership.</p>
+        <p class="text-slate-400 text-sm mt-1" data-i18n="exp_subheading">Field operations, panel engineering, testing, and lab leadership.</p>
       </div>
 
-      <div class="relative border-l-2 border-slate-800 ml-4 space-y-10 pl-6 sm:pl-8">
+      <div class="relative border-l-2 border-slate-800 ml-4 space-y-10 pl-6 sm:pl-8 rtl:border-l-0 rtl:border-r-2 rtl:ml-0 rtl:mr-4 rtl:pl-0 rtl:pr-6 sm:rtl:pr-8">
         
+        <!-- Experience 1 -->
         <div class="relative group">
-          <div class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-4 h-4 rounded-full bg-brand-500 ring-4 ring-dark-900"></div>
+          <div class="absolute -left-[31px] sm:-left-[39px] rtl:-right-[31px] rtl:sm:-right-[39px] top-1.5 w-4 h-4 rounded-full bg-brand-500 ring-4 ring-dark-900"></div>
           <div class="glass-card p-6 rounded-xl space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
               <div>
-                <h3 class="text-lg font-bold text-white">Electrical Engineering Intern</h3>
-                <p class="text-brand-400 font-semibold text-sm">Advanced Electric Factory (SAKIT)</p>
+                <h3 class="text-lg font-bold text-white" data-i18n="exp1_role">Electrical Engineering Intern</h3>
+                <p class="text-brand-400 font-semibold text-sm" data-i18n="exp1_company">Advanced Electric Factory (SAKIT)</p>
               </div>
-              <span class="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+              <span class="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-slate-800 text-slate-300 border border-slate-700" data-i18n="exp1_meta">
                 Jun 2025 – Aug 2025 | Riyadh, KSA
               </span>
             </div>
-            <ul class="space-y-2 text-sm text-slate-300 list-disc list-inside">
-              <li><strong class="text-white">Low-Voltage & MCC Panel Design:</strong> Engineered LV and Motor Control Center (MCC) panel layouts using EPLAN Electric P8 and AutoCAD in compliance with IEC 60947-2 standards.</li>
-              <li><strong class="text-white">System Assembly & Wiring:</strong> Assembled and wired Automatic Transfer Switch (ATS) systems and Automatic Power Factor Correction (APFC) capacitor banks.</li>
-              <li><strong class="text-white">Testing & Protection Coordination:</strong> Conducted Factory Acceptance Testing (FAT), circuit breaker trip curve evaluations, and protection coordination analyses.</li>
-              <li><strong class="text-white">Quality Assurance:</strong> Performed quality control inspections on incoming sheet metal fabrications and final live-busbar panel assemblies.</li>
-              <li><strong class="text-white">Cross-Disciplinary MEP Integration:</strong> Gained hands-on field exposure to Power Plant Control Systems and multi-disciplinary MEP interfaces.</li>
+            <ul class="space-y-2 text-sm text-slate-300 list-disc list-inside leading-relaxed">
+              <li data-i18n="exp1_b1"><strong class="text-white">Low-Voltage & MCC Panel Design:</strong> Engineered LV and Motor Control Center (MCC) panel layouts using EPLAN Electric P8 and AutoCAD in compliance with IEC 60947-2 standards.</li>
+              <li data-i18n="exp1_b2"><strong class="text-white">System Assembly & Wiring:</strong> Assembled and wired Automatic Transfer Switch (ATS) systems and Automatic Power Factor Correction (APFC) capacitor banks.</li>
+              <li data-i18n="exp1_b3"><strong class="text-white">Testing & Protection Coordination:</strong> Conducted Factory Acceptance Testing (FAT), circuit breaker trip curve evaluations, and protection coordination analyses.</li>
+              <li data-i18n="exp1_b4"><strong class="text-white">Quality Assurance:</strong> Performed quality control inspections on incoming sheet metal fabrications and final live-busbar panel assemblies.</li>
+              <li data-i18n="exp1_b5"><strong class="text-white">Cross-Disciplinary MEP Integration:</strong> Gained hands-on field exposure to Power Plant Control Systems and multi-disciplinary MEP interfaces.</li>
             </ul>
           </div>
         </div>
 
+        <!-- Experience 2 -->
         <div class="relative group">
-          <div class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-4 h-4 rounded-full bg-accent-400 ring-4 ring-dark-900"></div>
+          <div class="absolute -left-[31px] sm:-left-[39px] rtl:-right-[31px] rtl:sm:-right-[39px] top-1.5 w-4 h-4 rounded-full bg-accent-400 ring-4 ring-dark-900"></div>
           <div class="glass-card p-6 rounded-xl space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
               <div>
-                <h3 class="text-lg font-bold text-white">Laboratory Technical Assistant – Control Systems</h3>
-                <p class="text-accent-400 font-semibold text-sm">Islamic University of Madinah</p>
+                <h3 class="text-lg font-bold text-white" data-i18n="exp2_role">Laboratory Technical Assistant – Control Systems</h3>
+                <p class="text-accent-400 font-semibold text-sm" data-i18n="exp2_company">Islamic University of Madinah</p>
               </div>
-              <span class="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+              <span class="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-slate-800 text-slate-300 border border-slate-700" data-i18n="exp2_meta">
                 Mar 2025 – May 2025 | Al Madinah, KSA
               </span>
             </div>
-            <ul class="space-y-2 text-sm text-slate-300 list-disc list-inside">
-              <li><strong class="text-white">Facility Modernization:</strong> Collaborated with faculty leadership to redesign and upgrade the academic Control Systems Laboratory, earning a formal Letter of Appreciation.</li>
-              <li><strong class="text-white">Testing & Calibration:</strong> Conducted operational validation tests and precision signal calibration across electromechanical test benches.</li>
-              <li><strong class="text-white">Curriculum Demonstration:</strong> Demonstrated multi-variable closed-loop feedback systems and verified PID control loop behaviors for undergraduate engineering courses.</li>
+            <ul class="space-y-2 text-sm text-slate-300 list-disc list-inside leading-relaxed">
+              <li data-i18n="exp2_b1"><strong class="text-white">Facility Modernization:</strong> Collaborated with faculty leadership to redesign and upgrade the academic Control Systems Laboratory, earning a formal Letter of Appreciation.</li>
+              <li data-i18n="exp2_b2"><strong class="text-white">Testing & Calibration:</strong> Conducted operational validation tests and precision signal calibration across electromechanical test benches.</li>
+              <li data-i18n="exp2_b3"><strong class="text-white">Curriculum Demonstration:</strong> Demonstrated multi-variable closed-loop feedback systems and verified PID control loop behaviors for undergraduate engineering courses.</li>
             </ul>
           </div>
         </div>
 
+        <!-- Experience 3 -->
         <div class="relative group">
-          <div class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-4 h-4 rounded-full bg-slate-500 ring-4 ring-dark-900"></div>
+          <div class="absolute -left-[31px] sm:-left-[39px] rtl:-right-[31px] rtl:sm:-right-[39px] top-1.5 w-4 h-4 rounded-full bg-slate-500 ring-4 ring-dark-900"></div>
           <div class="glass-card p-6 rounded-xl space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
               <div>
-                <h3 class="text-lg font-bold text-white">Administrative Assistant to the Manager</h3>
-                <p class="text-slate-300 font-semibold text-sm">Bab Al Madinah Center</p>
+                <h3 class="text-lg font-bold text-white" data-i18n="exp3_role">Administrative Assistant to the Manager</h3>
+                <p class="text-slate-300 font-semibold text-sm" data-i18n="exp3_company">Bab Al Madinah Center</p>
               </div>
-              <span class="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+              <span class="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-slate-800 text-slate-300 border border-slate-700" data-i18n="exp3_meta">
                 Mar 2025 – Dec 2025 | Al Madinah, KSA
               </span>
             </div>
-            <ul class="space-y-2 text-sm text-slate-300 list-disc list-inside">
-              <li><strong class="text-white">Operational Workflow Optimization:</strong> Streamlined daily operations, resource tracking, and project scheduling for center management.</li>
-              <li><strong class="text-white">Technical Documentation:</strong> Authored formal organizational correspondence, engineering reports, and executive presentations.</li>
-              <li><strong class="text-white">Data Analytics & Logistics:</strong> Analyzed facility utilization data for budget planning and directed event/vendor logistics.</li>
+            <ul class="space-y-2 text-sm text-slate-300 list-disc list-inside leading-relaxed">
+              <li data-i18n="exp3_b1"><strong class="text-white">Operational Workflow Optimization:</strong> Streamlined daily operations, resource tracking, and project scheduling for center management.</li>
+              <li data-i18n="exp3_b2"><strong class="text-white">Technical Documentation:</strong> Authored formal organizational correspondence, engineering reports, and executive presentations.</li>
+              <li data-i18n="exp3_b3"><strong class="text-white">Data Analytics & Logistics:</strong> Analyzed facility utilization data for budget planning and directed event/vendor logistics.</li>
             </ul>
           </div>
         </div>
@@ -262,36 +297,40 @@
       </div>
     </section>
 
+    <!-- FLAGSHIP PROJECTS -->
     <section id="projects" class="space-y-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-800 pb-4">
         <div>
           <h2 class="text-2xl sm:text-3xl font-bold text-white flex items-center gap-2.5">
             <i data-lucide="layers" class="w-6 h-6 text-brand-400"></i>
-            Engineering & Software Projects
+            <span data-i18n="proj_heading">Engineering & Software Projects</span>
           </h2>
-          <p class="text-slate-400 text-sm mt-1">13 engineered prototypes across Deep Learning, Embedded Control, and Power Infrastructure.</p>
+          <p class="text-slate-400 text-sm mt-1" data-i18n="proj_subheading">13 engineered prototypes across Deep Learning, Embedded Control, and Power Infrastructure.</p>
         </div>
 
+        <!-- Filter Tags -->
         <div class="flex flex-wrap gap-2 text-xs font-semibold" id="project-filters">
-          <button onclick="filterProjects('all')" class="filter-btn active px-3 py-1.5 rounded-lg bg-brand-500 text-dark-900 transition-all" data-filter="all">All (13)</button>
-          <button onclick="filterProjects('ai')" class="filter-btn px-3 py-1.5 rounded-lg bg-dark-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition-all" data-filter="ai">AI & Vision</button>
-          <button onclick="filterProjects('embedded')" class="filter-btn px-3 py-1.5 rounded-lg bg-dark-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition-all" data-filter="embedded">Embedded & Robotics</button>
-          <button onclick="filterProjects('power')" class="filter-btn px-3 py-1.5 rounded-lg bg-dark-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition-all" data-filter="power">Power & Electronics</button>
+          <button onclick="filterProjects('all')" class="filter-btn active px-3 py-1.5 rounded-lg bg-brand-500 text-dark-900 transition-all" data-filter="all" data-i18n="filter_all">All (13)</button>
+          <button onclick="filterProjects('ai')" class="filter-btn px-3 py-1.5 rounded-lg bg-dark-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition-all" data-filter="ai" data-i18n="filter_ai">AI & Vision</button>
+          <button onclick="filterProjects('embedded')" class="filter-btn px-3 py-1.5 rounded-lg bg-dark-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition-all" data-filter="embedded" data-i18n="filter_embedded">Embedded & Robotics</button>
+          <button onclick="filterProjects('power')" class="filter-btn px-3 py-1.5 rounded-lg bg-dark-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition-all" data-filter="power" data-i18n="filter_power">Power & Electronics</button>
         </div>
       </div>
 
+      <!-- Projects Grid -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="projects-grid">
 
+        <!-- Project 1: ArSL Translation -->
         <div class="project-card glass-card rounded-xl overflow-hidden flex flex-col justify-between" data-category="ai">
           <div class="h-48 bg-dark-800 relative overflow-hidden border-b border-slate-800">
             <img src="assets/image/arsl_translation.png" alt="ArSL Translation" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1534972195531-a756b1126f25?w=600&auto=format&fit=crop&q=60';" />
-            <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded text-[11px] font-bold bg-brand-500 text-dark-900 shadow">Senior Design / Lead</span>
+            <span class="absolute top-2.5 right-2.5 rtl:right-auto rtl:left-2.5 px-2.5 py-0.5 rounded text-[11px] font-bold bg-brand-500 text-dark-900 shadow" data-i18n="p1_badge">Senior Design / Team Lead</span>
           </div>
           <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
             <div class="space-y-2">
-              <h3 class="text-base font-bold text-white">AI for Accessibility: Real-Time Arabic Sign Language Translation</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">Translates dynamic ArSL gestures into natural Arabic text and synthesized speech in real-time to eliminate communication barriers.</p>
-              <div class="p-2.5 rounded-lg bg-emerald-950/40 border border-brand-500/30 text-xs font-semibold text-brand-300">
+              <h3 class="text-base font-bold text-white" data-i18n="p1_title">AI for Accessibility: Real-Time Arabic Sign Language Translation</h3>
+              <p class="text-xs text-slate-300 leading-relaxed" data-i18n="p1_desc">Translates dynamic ArSL gestures into natural Arabic text and synthesized speech in real-time to eliminate communication barriers.</p>
+              <div class="p-2.5 rounded-lg bg-emerald-950/40 border border-brand-500/30 text-xs font-semibold text-brand-300" data-i18n="p1_res">
                 ⚡ Result: 98.22% accuracy across 502 distinct ArSL signs using BiLSTM.
               </div>
             </div>
@@ -306,16 +345,17 @@
           </div>
         </div>
 
+        <!-- Project 2: Smart Command Car -->
         <div class="project-card glass-card rounded-xl overflow-hidden flex flex-col justify-between" data-category="embedded">
           <div class="h-48 bg-dark-800 relative overflow-hidden border-b border-slate-800">
             <img src="assets/image/smart_command_car.png" alt="Smart Command Car" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1517420704952-d9f39e95b43e?w=600&auto=format&fit=crop&q=60';" />
-            <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded text-[11px] font-bold bg-accent-500 text-dark-900 shadow">Co-Developer</span>
+            <span class="absolute top-2.5 right-2.5 rtl:right-auto rtl:left-2.5 px-2.5 py-0.5 rounded text-[11px] font-bold bg-accent-500 text-dark-900 shadow" data-i18n="p2_badge">Co-Developer</span>
           </div>
           <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
             <div class="space-y-2">
-              <h3 class="text-base font-bold text-white">Smart Command Car: Voice-Controlled Embedded System</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">Standalone, zero-network autonomous vehicle navigation architecture driven by localized acoustic voice directives.</p>
-              <div class="p-2.5 rounded-lg bg-sky-950/40 border border-accent-500/30 text-xs font-semibold text-accent-300">
+              <h3 class="text-base font-bold text-white" data-i18n="p2_title">Smart Command Car: Voice-Controlled Embedded System</h3>
+              <p class="text-xs text-slate-300 leading-relaxed" data-i18n="p2_desc">Standalone, zero-network autonomous vehicle navigation architecture driven by localized acoustic voice directives.</p>
+              <div class="p-2.5 rounded-lg bg-sky-950/40 border border-accent-500/30 text-xs font-semibold text-accent-300" data-i18n="p2_res">
                 ⚡ Result: 88.4% recognition accuracy under noise; 650 ms end-to-end latency.
               </div>
             </div>
@@ -330,16 +370,17 @@
           </div>
         </div>
 
+        <!-- Project 3: Autonomous Vehicle -->
         <div class="project-card glass-card rounded-xl overflow-hidden flex flex-col justify-between" data-category="embedded">
           <div class="h-48 bg-dark-800 relative overflow-hidden border-b border-slate-800">
             <img src="assets/image/autonomous_car.png" alt="Self-Driving Car" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1558441719-5a1c3272d42b?w=600&auto=format&fit=crop&q=60';" />
-            <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded text-[11px] font-bold bg-brand-500 text-dark-900 shadow">Team Leader</span>
+            <span class="absolute top-2.5 right-2.5 rtl:right-auto rtl:left-2.5 px-2.5 py-0.5 rounded text-[11px] font-bold bg-brand-500 text-dark-900 shadow" data-i18n="p3_badge">Team Leader</span>
           </div>
           <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
             <div class="space-y-2">
-              <h3 class="text-base font-bold text-white">Autonomous Vehicle Control: Self-Driving Car Prototype</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">Real-time lane tracking, obstacle handling, and traffic sign classification on a resource-constrained embedded robotic platform.</p>
-              <div class="p-2.5 rounded-lg bg-emerald-950/40 border border-brand-500/30 text-xs font-semibold text-brand-300">
+              <h3 class="text-base font-bold text-white" data-i18n="p3_title">Autonomous Vehicle Control: Self-Driving Car Prototype</h3>
+              <p class="text-xs text-slate-300 leading-relaxed" data-i18n="p3_desc">Real-time lane tracking, obstacle handling, and traffic sign classification on a resource-constrained embedded robotic platform.</p>
+              <div class="p-2.5 rounded-lg bg-emerald-950/40 border border-brand-500/30 text-xs font-semibold text-brand-300" data-i18n="p3_res">
                 ⚡ Result: 85% lane-following accuracy and reliable STOP sign recognition.
               </div>
             </div>
@@ -353,16 +394,17 @@
           </div>
         </div>
 
+        <!-- Project 4: Residential PV System -->
         <div class="project-card glass-card rounded-xl overflow-hidden flex flex-col justify-between" data-category="power">
           <div class="h-48 bg-dark-800 relative overflow-hidden border-b border-slate-800">
             <img src="assets/image/residential_pv_design.png" alt="Residential PV System" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1509391365360-2e959784a276?w=600&auto=format&fit=crop&q=60';" />
-            <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded text-[11px] font-bold bg-amber-500 text-dark-900 shadow">Academic Design</span>
+            <span class="absolute top-2.5 right-2.5 rtl:right-auto rtl:left-2.5 px-2.5 py-0.5 rounded text-[11px] font-bold bg-amber-500 text-dark-900 shadow" data-i18n="p4_badge">Academic Design</span>
           </div>
           <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
             <div class="space-y-2">
-              <h3 class="text-base font-bold text-white">Design of 13.2 kW Grid-Connected Residential PV System</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">Sizing, protection schemes, and grid compliance for a 13.2 kW rooftop PV installation in Riyadh following SEC requirements.</p>
-              <div class="p-2.5 rounded-lg bg-amber-950/40 border border-amber-500/30 text-xs font-semibold text-amber-300">
+              <h3 class="text-base font-bold text-white" data-i18n="p4_title">Design of 13.2 kW Grid-Connected Residential PV System</h3>
+              <p class="text-xs text-slate-300 leading-relaxed" data-i18n="p4_desc">Sizing, protection schemes, and grid compliance for a 13.2 kW rooftop PV installation in Riyadh following SEC requirements.</p>
+              <div class="p-2.5 rounded-lg bg-amber-950/40 border border-amber-500/30 text-xs font-semibold text-amber-300" data-i18n="p4_res">
                 ⚡ Result: Full electrical schematics, IEC 60364 cable sizing & IEC 62116 anti-islanding.
               </div>
             </div>
@@ -376,16 +418,17 @@
           </div>
         </div>
 
+        <!-- Project 5: CNN Fall Detection -->
         <div class="project-card glass-card rounded-xl overflow-hidden flex flex-col justify-between" data-category="ai">
           <div class="h-48 bg-dark-800 relative overflow-hidden border-b border-slate-800">
             <img src="assets/image/fall_detection_cnn.png" alt="CNN Fall Detection" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600&auto=format&fit=crop&q=60';" />
-            <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded text-[11px] font-bold bg-brand-500 text-dark-900 shadow">Individual Project</span>
+            <span class="absolute top-2.5 right-2.5 rtl:right-auto rtl:left-2.5 px-2.5 py-0.5 rounded text-[11px] font-bold bg-brand-500 text-dark-900 shadow" data-i18n="p5_badge">Individual Project</span>
           </div>
           <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
             <div class="space-y-2">
-              <h3 class="text-base font-bold text-white">AI Healthcare: CNN-Based Fall Detection System</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">Non-intrusive fall detection for elderly care using static camera feeds and deep convolutional neural networks without wearables.</p>
-              <div class="p-2.5 rounded-lg bg-emerald-950/40 border border-brand-500/30 text-xs font-semibold text-brand-300">
+              <h3 class="text-base font-bold text-white" data-i18n="p5_title">AI Healthcare: CNN-Based Fall Detection System</h3>
+              <p class="text-xs text-slate-300 leading-relaxed" data-i18n="p5_desc">Non-intrusive fall detection for elderly care using static camera feeds and deep convolutional neural networks without wearables.</p>
+              <div class="p-2.5 rounded-lg bg-emerald-950/40 border border-brand-500/30 text-xs font-semibold text-brand-300" data-i18n="p5_res">
                 ⚡ Result: 97.3% classification accuracy with 100% recall (zero missed falls).
               </div>
             </div>
@@ -399,16 +442,17 @@
           </div>
         </div>
 
+        <!-- Project 6: Calorie Burn Prediction -->
         <div class="project-card glass-card rounded-xl overflow-hidden flex flex-col justify-between" data-category="ai">
           <div class="h-48 bg-dark-800 relative overflow-hidden border-b border-slate-800">
             <img src="assets/image/calorie_prediction_ml.png" alt="Calorie Burn Prediction" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=600&auto=format&fit=crop&q=60';" />
-            <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded text-[11px] font-bold bg-accent-500 text-dark-900 shadow">Co-Developer</span>
+            <span class="absolute top-2.5 right-2.5 rtl:right-auto rtl:left-2.5 px-2.5 py-0.5 rounded text-[11px] font-bold bg-accent-500 text-dark-900 shadow" data-i18n="p6_badge">Co-Developer</span>
           </div>
           <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
             <div class="space-y-2">
-              <h3 class="text-base font-bold text-white">AI for Fitness: Neural Network Calorie Burn Prediction</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">Predicts exercise caloric expenditure based on physiological telemetry with an interactive interface.</p>
-              <div class="p-2.5 rounded-lg bg-sky-950/40 border border-accent-500/30 text-xs font-semibold text-accent-300">
+              <h3 class="text-base font-bold text-white" data-i18n="p6_title">AI for Fitness: Neural Network Calorie Burn Prediction</h3>
+              <p class="text-xs text-slate-300 leading-relaxed" data-i18n="p6_desc">Predicts exercise caloric expenditure based on physiological telemetry with an interactive interface.</p>
+              <div class="p-2.5 rounded-lg bg-sky-950/40 border border-accent-500/30 text-xs font-semibold text-accent-300" data-i18n="p6_res">
                 ⚡ Result: Mean Absolute Error (MAE) of 0.44 kcal, outperforming XGBoost.
               </div>
             </div>
@@ -422,16 +466,17 @@
           </div>
         </div>
 
+        <!-- Project 7: Smart Home GA -->
         <div class="project-card glass-card rounded-xl overflow-hidden flex flex-col justify-between" data-category="power">
           <div class="h-48 bg-dark-800 relative overflow-hidden border-b border-slate-800">
             <img src="assets/image/smart_home_ga.png" alt="Smart Home Optimization" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1558002038-1055907df827?w=600&auto=format&fit=crop&q=60';" />
-            <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded text-[11px] font-bold bg-brand-500 text-dark-900 shadow">Individual Project</span>
+            <span class="absolute top-2.5 right-2.5 rtl:right-auto rtl:left-2.5 px-2.5 py-0.5 rounded text-[11px] font-bold bg-brand-500 text-dark-900 shadow" data-i18n="p7_badge">Individual Project</span>
           </div>
           <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
             <div class="space-y-2">
-              <h3 class="text-base font-bold text-white">AI Smart Home Optimization Using Genetic Algorithm</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">Multi-variable 24-hour appliance scheduling to maximize electrical efficiency while maintaining user comfort.</p>
-              <div class="p-2.5 rounded-lg bg-emerald-950/40 border border-brand-500/30 text-xs font-semibold text-brand-300">
+              <h3 class="text-base font-bold text-white" data-i18n="p7_title">AI Smart Home Optimization Using Genetic Algorithm</h3>
+              <p class="text-xs text-slate-300 leading-relaxed" data-i18n="p7_desc">Multi-variable 24-hour appliance scheduling to maximize electrical efficiency while maintaining user comfort.</p>
+              <div class="p-2.5 rounded-lg bg-emerald-950/40 border border-brand-500/30 text-xs font-semibold text-brand-300" data-i18n="p7_res">
                 ⚡ Result: Optimal schedules for HVAC, lighting & shading across Peak Summer/Winter.
               </div>
             </div>
@@ -444,16 +489,17 @@
           </div>
         </div>
 
+        <!-- Project 8: Fuzzy Logic Robot -->
         <div class="project-card glass-card rounded-xl overflow-hidden flex flex-col justify-between" data-category="embedded">
           <div class="h-48 bg-dark-800 relative overflow-hidden border-b border-slate-800">
             <img src="assets/image/fuzzy_logic_robot.png" alt="Fuzzy Logic Robot" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=600&auto=format&fit=crop&q=60';" />
-            <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded text-[11px] font-bold bg-brand-500 text-dark-900 shadow">Individual Project</span>
+            <span class="absolute top-2.5 right-2.5 rtl:right-auto rtl:left-2.5 px-2.5 py-0.5 rounded text-[11px] font-bold bg-brand-500 text-dark-900 shadow" data-i18n="p8_badge">Individual Project</span>
           </div>
           <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
             <div class="space-y-2">
-              <h3 class="text-base font-bold text-white">AI Robotics: Fuzzy Logic Controller for Line Tracking</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">Smooth trajectory tracking and fast dynamic steering stabilization under non-linear robotic error states.</p>
-              <div class="p-2.5 rounded-lg bg-emerald-950/40 border border-brand-500/30 text-xs font-semibold text-brand-300">
+              <h3 class="text-base font-bold text-white" data-i18n="p8_title">AI Robotics: Fuzzy Logic Controller for Line Tracking</h3>
+              <p class="text-xs text-slate-300 leading-relaxed" data-i18n="p8_desc">Smooth trajectory tracking and fast dynamic steering stabilization under non-linear robotic error states.</p>
+              <div class="p-2.5 rounded-lg bg-emerald-950/40 border border-brand-500/30 text-xs font-semibold text-brand-300" data-i18n="p8_res">
                 ⚡ Result: Closed-loop corrective steering verified with rapid error convergence.
               </div>
             </div>
@@ -466,16 +512,17 @@
           </div>
         </div>
 
+        <!-- Project 9: CNC Plotter -->
         <div class="project-card glass-card rounded-xl overflow-hidden flex flex-col justify-between" data-category="embedded">
           <div class="h-48 bg-dark-800 relative overflow-hidden border-b border-slate-800">
             <img src="assets/image/cnc_plotter.jpg" alt="Small CNC Plotter" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=600&auto=format&fit=crop&q=60';" />
-            <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded text-[11px] font-bold bg-slate-700 text-slate-200 shadow">Team Member</span>
+            <span class="absolute top-2.5 right-2.5 rtl:right-auto rtl:left-2.5 px-2.5 py-0.5 rounded text-[11px] font-bold bg-slate-700 text-slate-200 shadow" data-i18n="p9_badge">Team Member</span>
           </div>
           <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
             <div class="space-y-2">
-              <h3 class="text-base font-bold text-white">Microprocessor Project: Small CNC Plotter</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">Automated 2D precision drawing and rapid prototyping using custom embedded microcontrollers and stepper drives.</p>
-              <div class="p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-300">
+              <h3 class="text-base font-bold text-white" data-i18n="p9_title">Microprocessor Project: Small CNC Plotter</h3>
+              <p class="text-xs text-slate-300 leading-relaxed" data-i18n="p9_desc">Automated 2D precision drawing and rapid prototyping using custom embedded microcontrollers and stepper drives.</p>
+              <div class="p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-300" data-i18n="p9_res">
                 ⚡ Result: Maintained drafting accuracy within ±0.1 mm tolerance limits.
               </div>
             </div>
@@ -489,16 +536,17 @@
           </div>
         </div>
 
+        <!-- Project 10: Saher Pro Speed Monitoring -->
         <div class="project-card glass-card rounded-xl overflow-hidden flex flex-col justify-between" data-category="embedded">
           <div class="h-48 bg-dark-800 relative overflow-hidden border-b border-slate-800">
             <img src="assets/image/saher_pro_speed.png" alt="Saher Pro Speed Monitoring" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1506521781263-d8422e82f27a?w=600&auto=format&fit=crop&q=60';" />
-            <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded text-[11px] font-bold bg-slate-700 text-slate-200 shadow">Team Member</span>
+            <span class="absolute top-2.5 right-2.5 rtl:right-auto rtl:left-2.5 px-2.5 py-0.5 rounded text-[11px] font-bold bg-slate-700 text-slate-200 shadow" data-i18n="p10_badge">Team Member</span>
           </div>
           <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
             <div class="space-y-2">
-              <h3 class="text-base font-bold text-white">Saher Pro: Average Speed Monitoring System</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">Eliminates localized radar evasion through point-to-point transit calculation using sensory trigger logic.</p>
-              <div class="p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-300">
+              <h3 class="text-base font-bold text-white" data-i18n="p10_title">Saher Pro: Average Speed Monitoring System</h3>
+              <p class="text-xs text-slate-300 leading-relaxed" data-i18n="p10_desc">Eliminates localized radar evasion through point-to-point transit calculation using sensory trigger logic.</p>
+              <div class="p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-300" data-i18n="p10_res">
                 ⚡ Result: Automated transit-time registration and violation flagging on dual-sensor rig.
               </div>
             </div>
@@ -512,16 +560,17 @@
           </div>
         </div>
 
+        <!-- Project 11: Metal Detector -->
         <div class="project-card glass-card rounded-xl overflow-hidden flex flex-col justify-between" data-category="power">
           <div class="h-48 bg-dark-800 relative overflow-hidden border-b border-slate-800">
             <img src="assets/image/metal_detector.png" alt="Metal Detector Project" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&auto=format&fit=crop&q=60';" />
-            <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded text-[11px] font-bold bg-slate-700 text-slate-200 shadow">Co-Designer</span>
+            <span class="absolute top-2.5 right-2.5 rtl:right-auto rtl:left-2.5 px-2.5 py-0.5 rounded text-[11px] font-bold bg-slate-700 text-slate-200 shadow" data-i18n="p11_badge">Co-Designer</span>
           </div>
           <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
             <div class="space-y-2">
-              <h3 class="text-base font-bold text-white">Electromagnetic Field Theory: Metal Detector</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">Metallic object detection through electromagnetic induction oscillation perturbation and audio frequency switching.</p>
-              <div class="p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-300">
+              <h3 class="text-base font-bold text-white" data-i18n="p11_title">Electromagnetic Field Theory: Metal Detector</h3>
+              <p class="text-xs text-slate-300 leading-relaxed" data-i18n="p11_desc">Metallic object detection through electromagnetic induction oscillation perturbation and audio frequency switching.</p>
+              <div class="p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-300" data-i18n="p11_res">
                 ⚡ Result: Instant acoustic alerts upon target proximity via inductive perturbation.
               </div>
             </div>
@@ -535,16 +584,17 @@
           </div>
         </div>
 
+        <!-- Project 12: Rain Detector -->
         <div class="project-card glass-card rounded-xl overflow-hidden flex flex-col justify-between" data-category="power">
           <div class="h-48 bg-dark-800 relative overflow-hidden border-b border-slate-800">
             <img src="assets/image/rain_detector_alarm.jpg" alt="Rain Detector Alarm" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1519692933481-e162a57d6721?w=600&auto=format&fit=crop&q=60';" />
-            <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded text-[11px] font-bold bg-slate-700 text-slate-200 shadow">Team Member</span>
+            <span class="absolute top-2.5 right-2.5 rtl:right-auto rtl:left-2.5 px-2.5 py-0.5 rounded text-[11px] font-bold bg-slate-700 text-slate-200 shadow" data-i18n="p12_badge">Team Member</span>
           </div>
           <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
             <div class="space-y-2">
-              <h3 class="text-base font-bold text-white">Electronics Project: 555 Timer Rain Detector</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">Low-power automated moisture detection with noise-filtering switching circuitry.</p>
-              <div class="p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-300">
+              <h3 class="text-base font-bold text-white" data-i18n="p12_title">Electronics Project: 555 Timer Rain Detector</h3>
+              <p class="text-xs text-slate-300 leading-relaxed" data-i18n="p12_desc">Low-power automated moisture detection with noise-filtering switching circuitry.</p>
+              <div class="p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-300" data-i18n="p12_res">
                 ⚡ Result: Fast sensory response and noise filtering calibrated for simulated precipitation.
               </div>
             </div>
@@ -558,16 +608,17 @@
           </div>
         </div>
 
+        <!-- Project 13: Heat and Gas Alarm -->
         <div class="project-card glass-card rounded-xl overflow-hidden flex flex-col justify-between" data-category="power">
           <div class="h-48 bg-dark-800 relative overflow-hidden border-b border-slate-800">
             <img src="assets/image/heat_gas_alarm.png" alt="Heat and Gas Alarm" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1581092335397-9583fe92d232?w=600&auto=format&fit=crop&q=60';" />
-            <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded text-[11px] font-bold bg-slate-700 text-slate-200 shadow">Team Member</span>
+            <span class="absolute top-2.5 right-2.5 rtl:right-auto rtl:left-2.5 px-2.5 py-0.5 rounded text-[11px] font-bold bg-slate-700 text-slate-200 shadow" data-i18n="p13_badge">Team Member</span>
           </div>
           <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
             <div class="space-y-2">
-              <h3 class="text-base font-bold text-white">Digital Logic Design: Heat & Gas Alarm System</h3>
-              <p class="text-xs text-slate-300 leading-relaxed">Multi-hazard industrial safety monitoring for flammable gas presence and thermal thresholds via discrete logic.</p>
-              <div class="p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-300">
+              <h3 class="text-base font-bold text-white" data-i18n="p13_title">Digital Logic Design: Heat & Gas Alarm System</h3>
+              <p class="text-xs text-slate-300 leading-relaxed" data-i18n="p13_desc">Multi-hazard industrial safety monitoring for flammable gas presence and thermal thresholds via discrete logic.</p>
+              <div class="p-2.5 rounded-lg bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-300" data-i18n="p13_res">
                 ⚡ Result: Validated hardware logic gate hazard detection and alarm triggering.
               </div>
             </div>
@@ -584,21 +635,23 @@
       </div>
     </section>
 
+    <!-- TECHNICAL ARSENAL (SKILLS) -->
     <section id="skills" class="space-y-8">
       <div class="border-b border-slate-800 pb-4">
         <h2 class="text-2xl sm:text-3xl font-bold text-white flex items-center gap-2.5">
           <i data-lucide="cpu" class="w-6 h-6 text-brand-400"></i>
-          Technical Competencies & Standards
+          <span data-i18n="skills_heading">Technical Competencies & Standards</span>
         </h2>
-        <p class="text-slate-400 text-sm mt-1">Categorized toolsets, frameworks, and engineering standards.</p>
+        <p class="text-slate-400 text-sm mt-1" data-i18n="skills_subheading">Categorized toolsets, frameworks, and engineering standards.</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         
+        <!-- Category 1 -->
         <div class="glass-card p-6 rounded-xl space-y-4">
           <div class="flex items-center gap-2 text-brand-400 font-bold text-sm">
             <i data-lucide="code" class="w-4 h-4"></i>
-            <h3>Languages & Frameworks</h3>
+            <h3 data-i18n="skill_cat1">Languages & Frameworks</h3>
           </div>
           <div class="flex flex-wrap gap-1.5">
             <span class="px-2.5 py-1 text-xs rounded-md bg-dark-700 text-slate-200 border border-slate-700">Python</span>
@@ -613,27 +666,29 @@
           </div>
         </div>
 
+        <!-- Category 2 -->
         <div class="glass-card p-6 rounded-xl space-y-4">
           <div class="flex items-center gap-2 text-accent-400 font-bold text-sm">
             <i data-lucide="circuit-board" class="w-4 h-4"></i>
-            <h3>Hardware & Microcontrollers</h3>
+            <h3 data-i18n="skill_cat2">Hardware & Microcontrollers</h3>
           </div>
           <div class="flex flex-wrap gap-1.5">
             <span class="px-2.5 py-1 text-xs rounded-md bg-dark-700 text-slate-200 border border-slate-700">Arduino Uno</span>
             <span class="px-2.5 py-1 text-xs rounded-md bg-dark-700 text-slate-200 border border-slate-700">Raspberry Pi 3</span>
             <span class="px-2.5 py-1 text-xs rounded-md bg-dark-700 text-slate-200 border border-slate-700">Elechouse VR3</span>
             <span class="px-2.5 py-1 text-xs rounded-md bg-dark-700 text-slate-200 border border-slate-700">UART Protocol</span>
-            <span class="px-2.5 py-1 text-xs rounded-md bg-dark-700 text-slate-200 border border-slate-700">L298N Motor Drivers</span>
+            <span class="px-2.5 py-1 text-xs rounded-md bg-dark-700 text-slate-200 border border-slate-700">L298N Drivers</span>
             <span class="px-2.5 py-1 text-xs rounded-md bg-dark-700 text-slate-200 border border-slate-700">Stepper Motors</span>
             <span class="px-2.5 py-1 text-xs rounded-md bg-dark-700 text-slate-200 border border-slate-700">555 Timer IC</span>
             <span class="px-2.5 py-1 text-xs rounded-md bg-dark-700 text-slate-200 border border-slate-700">Discrete Logic</span>
           </div>
         </div>
 
+        <!-- Category 3 -->
         <div class="glass-card p-6 rounded-xl space-y-4">
           <div class="flex items-center gap-2 text-indigo-400 font-bold text-sm">
             <i data-lucide="layout" class="w-4 h-4"></i>
-            <h3>Engineering CAD & Software</h3>
+            <h3 data-i18n="skill_cat3">Engineering CAD & Software</h3>
           </div>
           <div class="flex flex-wrap gap-1.5">
             <span class="px-2.5 py-1 text-xs rounded-md bg-dark-700 text-slate-200 border border-slate-700">EPLAN Electric P8</span>
@@ -646,10 +701,11 @@
           </div>
         </div>
 
+        <!-- Category 4 -->
         <div class="glass-card p-6 rounded-xl space-y-4">
           <div class="flex items-center gap-2 text-amber-400 font-bold text-sm">
             <i data-lucide="shield-check" class="w-4 h-4"></i>
-            <h3>Standards & Power Systems</h3>
+            <h3 data-i18n="skill_cat4">Standards & Power Systems</h3>
           </div>
           <div class="flex flex-wrap gap-1.5">
             <span class="px-2.5 py-1 text-xs rounded-md bg-dark-700 text-slate-200 border border-slate-700">IEC 60947-2 (LV/MCC)</span>
@@ -665,107 +721,110 @@
       </div>
     </section>
 
+    <!-- CREDENTIALS & EDUCATION -->
     <section id="credentials" class="space-y-8">
       <div class="border-b border-slate-800 pb-4">
         <h2 class="text-2xl sm:text-3xl font-bold text-white flex items-center gap-2.5">
           <i data-lucide="graduation-cap" class="w-6 h-6 text-brand-400"></i>
-          Education & Verified Credentials
+          <span data-i18n="cred_heading">Education & Verified Credentials</span>
         </h2>
-        <p class="text-slate-400 text-sm mt-1">Academic foundation and industry certifications.</p>
+        <p class="text-slate-400 text-sm mt-1" data-i18n="cred_subheading">Academic foundation and industry certifications.</p>
       </div>
 
-      <div class="glass-card p-6 rounded-2xl border-l-4 border-l-brand-400 space-y-3">
+      <!-- Degree Card -->
+      <div class="glass-card p-6 rounded-2xl border-l-4 border-l-brand-400 rtl:border-l-0 rtl:border-r-4 rtl:border-r-brand-400 space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-brand-400">Undergraduate Degree</span>
-            <h3 class="text-xl font-bold text-white">Bachelor of Science in Electrical and Electronics Engineering</h3>
-            <p class="text-sm font-medium text-slate-300">Islamic University of Madinah (Sep 2021 – Jan 2026)</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-400" data-i18n="degree_type">Undergraduate Degree</span>
+            <h3 class="text-xl font-bold text-white" data-i18n="degree_title">Bachelor of Science in Electrical and Electronics Engineering</h3>
+            <p class="text-sm font-medium text-slate-300" data-i18n="degree_meta">Islamic University of Madinah (Sep 2021 – Jan 2026)</p>
           </div>
-          <div class="text-left sm:text-right">
-            <span class="inline-block px-3 py-1 text-sm font-bold rounded-lg bg-brand-500/10 text-brand-400 border border-brand-500/30">
+          <div class="text-left sm:text-right rtl:text-right sm:rtl:text-left">
+            <span class="inline-block px-3 py-1 text-sm font-bold rounded-lg bg-brand-500/10 text-brand-400 border border-brand-500/30" data-i18n="degree_gpa">
               GPA: 4.82 / 5.0
             </span>
-            <p class="text-xs text-accent-400 font-semibold mt-1">First-Class Honors</p>
+            <p class="text-xs text-accent-400 font-semibold mt-1" data-i18n="degree_honors">First-Class Honors</p>
           </div>
         </div>
-        <p class="text-xs text-slate-400">
+        <p class="text-xs text-slate-400" data-i18n="degree_clubs">
           Active Member: Entrepreneurship Club • Electrical Engineering Club
         </p>
       </div>
 
+      <!-- Certifications Grid -->
       <div class="space-y-4">
         <h3 class="text-lg font-bold text-white flex items-center gap-2">
           <i data-lucide="check-circle-2" class="w-5 h-5 text-accent-400"></i>
-          Key Certifications & Continuous Training
+          <span data-i18n="certs_title">Key Certifications & Continuous Training</span>
         </h3>
         
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
           
           <div class="p-3.5 rounded-lg bg-dark-800 border border-slate-800 hover:border-slate-700">
-            <p class="font-bold text-slate-200">Supervised Machine Learning: Regression & Classification</p>
-            <p class="text-slate-400 mt-0.5">DeepLearning.AI / Stanford Univ • Jan 2026</p>
+            <p class="font-bold text-slate-200" data-i18n="cert1_title">Supervised Machine Learning: Regression & Classification</p>
+            <p class="text-slate-400 mt-0.5" data-i18n="cert1_meta">DeepLearning.AI / Stanford Univ • Jan 2026</p>
             <p class="text-[11px] text-slate-500 font-mono mt-1">ID: 220J9YDI29Y2</p>
           </div>
 
           <div class="p-3.5 rounded-lg bg-dark-800 border border-slate-800 hover:border-slate-700">
-            <p class="font-bold text-slate-200">Lighting Design Using DIALux</p>
-            <p class="text-slate-400 mt-0.5">Saudi Council of Engineers (SCE) • Jan 2026</p>
+            <p class="font-bold text-slate-200" data-i18n="cert2_title">Lighting Design Using DIALux</p>
+            <p class="text-slate-400 mt-0.5" data-i18n="cert2_meta">Saudi Council of Engineers (SCE) • Jan 2026</p>
           </div>
 
           <div class="p-3.5 rounded-lg bg-dark-800 border border-slate-800 hover:border-slate-700">
-            <p class="font-bold text-slate-200">Introduction to OSHA: Safety Standards</p>
-            <p class="text-slate-400 mt-0.5">Coursera • Feb 2026</p>
+            <p class="font-bold text-slate-200" data-i18n="cert3_title">Introduction to OSHA: Safety Standards</p>
+            <p class="text-slate-400 mt-0.5" data-i18n="cert3_meta">Coursera • Feb 2026</p>
             <p class="text-[11px] text-slate-500 font-mono mt-1">ID: 31KBAD7122MX</p>
           </div>
 
           <div class="p-3.5 rounded-lg bg-dark-800 border border-slate-800 hover:border-slate-700">
-            <p class="font-bold text-slate-200">AXIS Site Designer Simulation</p>
-            <p class="text-slate-400 mt-0.5">Axis Communications • Jul 2026</p>
+            <p class="font-bold text-slate-200" data-i18n="cert4_title">AXIS Site Designer Simulation</p>
+            <p class="text-slate-400 mt-0.5" data-i18n="cert4_meta">Axis Communications • Jul 2026</p>
           </div>
 
           <div class="p-3.5 rounded-lg bg-dark-800 border border-slate-800 hover:border-slate-700">
-            <p class="font-bold text-slate-200">Introduction to Cybersecurity & Networking</p>
-            <p class="text-slate-400 mt-0.5">Cisco • Jun–Jul 2026</p>
+            <p class="font-bold text-slate-200" data-i18n="cert5_title">Introduction to Cybersecurity & Networking</p>
+            <p class="text-slate-400 mt-0.5" data-i18n="cert5_meta">Cisco • Jun–Jul 2026</p>
           </div>
 
           <div class="p-3.5 rounded-lg bg-dark-800 border border-slate-800 hover:border-slate-700">
-            <p class="font-bold text-slate-200">Foundations of Project Management</p>
-            <p class="text-slate-400 mt-0.5">Google • Dec 2025</p>
+            <p class="font-bold text-slate-200" data-i18n="cert6_title">Foundations of Project Management</p>
+            <p class="text-slate-400 mt-0.5" data-i18n="cert6_meta">Google • Dec 2025</p>
             <p class="text-[11px] text-slate-500 font-mono mt-1">ID: PETIXCI5PPVC</p>
           </div>
 
           <div class="p-3.5 rounded-lg bg-dark-800 border border-slate-800 hover:border-slate-700">
-            <p class="font-bold text-slate-200">Learning Industrial Automation</p>
-            <p class="text-slate-400 mt-0.5">LinkedIn Learning • Nov 2025</p>
+            <p class="font-bold text-slate-200" data-i18n="cert7_title">Learning Industrial Automation</p>
+            <p class="text-slate-400 mt-0.5" data-i18n="cert7_meta">LinkedIn Learning • Nov 2025</p>
           </div>
 
           <div class="p-3.5 rounded-lg bg-dark-800 border border-slate-800 hover:border-slate-700">
-            <p class="font-bold text-slate-200">AutoCAD for Beginners: Blueprints & Schematics</p>
-            <p class="text-slate-400 mt-0.5">Coursera • Jul 2025</p>
+            <p class="font-bold text-slate-200" data-i18n="cert8_title">AutoCAD for Beginners: Blueprints & Schematics</p>
+            <p class="text-slate-400 mt-0.5" data-i18n="cert8_meta">Coursera • Jul 2025</p>
             <p class="text-[11px] text-slate-500 font-mono mt-1">ID: D1UTL5ZY9AB5</p>
           </div>
 
           <div class="p-3.5 rounded-lg bg-dark-800 border border-slate-800 hover:border-slate-700">
-            <p class="font-bold text-slate-200">Code Foundation for ROS</p>
-            <p class="text-slate-400 mt-0.5">The Construct SIM SL • Jun 2025</p>
+            <p class="font-bold text-slate-200" data-i18n="cert9_title">Code Foundation for ROS</p>
+            <p class="text-slate-400 mt-0.5" data-i18n="cert9_meta">The Construct SIM SL • Jun 2025</p>
             <p class="text-[11px] text-slate-500 font-mono mt-1">ID: RM64158487631E</p>
           </div>
 
           <div class="p-3.5 rounded-lg bg-dark-800 border border-slate-800 hover:border-slate-700">
-            <p class="font-bold text-slate-200">Python Specialization (5 Credentials)</p>
-            <p class="text-slate-400 mt-0.5">University of Michigan • 2024–2025</p>
-            <p class="text-[11px] text-slate-500 font-mono mt-1">OOP, Data Processing, Functions</p>
+            <p class="font-bold text-slate-200" data-i18n="cert10_title">Python Specialization (5 Credentials)</p>
+            <p class="text-slate-400 mt-0.5" data-i18n="cert10_meta">University of Michigan • 2024–2025</p>
+            <p class="text-[11px] text-slate-500 font-mono mt-1" data-i18n="cert10_sub">OOP, Data Processing, Functions</p>
           </div>
 
           <div class="p-3.5 rounded-lg bg-dark-800 border border-slate-800 hover:border-slate-700">
-            <p class="font-bold text-slate-200">Robotics Challenge Finalist</p>
-            <p class="text-slate-400 mt-0.5">King Abdulaziz University • Feb 2025</p>
+            <p class="font-bold text-slate-200" data-i18n="cert11_title">Robotics Challenge Finalist</p>
+            <p class="text-slate-400 mt-0.5" data-i18n="cert11_meta">King Abdulaziz University • Feb 2025</p>
             <p class="text-[11px] text-slate-500 font-mono mt-1">ID: 431014393</p>
           </div>
 
           <div class="p-3.5 rounded-lg bg-dark-800 border border-slate-800 hover:border-slate-700">
-            <p class="font-bold text-slate-200">Ethics in Engineering</p>
-            <p class="text-slate-400 mt-0.5">University of Michigan • Mar 2024</p>
+            <p class="font-bold text-slate-200" data-i18n="cert12_title">Ethics in Engineering</p>
+            <p class="text-slate-400 mt-0.5" data-i18n="cert12_meta">University of Michigan • Mar 2024</p>
             <p class="text-[11px] text-slate-500 font-mono mt-1">ID: HLFL7LGU4FXX</p>
           </div>
 
@@ -773,10 +832,11 @@
       </div>
     </section>
 
+    <!-- FAST CONNECT FOOTER -->
     <section class="glass-card p-8 rounded-2xl text-center space-y-6">
       <div class="max-w-xl mx-auto space-y-2">
-        <h2 class="text-2xl font-bold text-white">Let's Connect</h2>
-        <p class="text-slate-400 text-sm">Open for discussions in power distribution, automated edge systems, and technical engineering roles in Riyadh.</p>
+        <h2 class="text-2xl font-bold text-white" data-i18n="footer_title">Let's Connect at LEAP</h2>
+        <p class="text-slate-400 text-sm leading-relaxed" data-i18n="footer_desc">Open for discussions in power distribution, automated edge systems, and technical engineering roles in Riyadh.</p>
       </div>
 
       <div class="flex flex-wrap justify-center gap-4 text-sm font-semibold">
@@ -788,19 +848,20 @@
           <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
             <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.97.54 1.78.818 2.796.819h.002c3.182 0 5.768-2.587 5.769-5.766.001-3.181-2.584-5.766-5.769-5.766zm3.376 8.21c-.14.394-.712.723-1.002.766-.279.043-.62.062-1.815-.433-1.423-.589-2.34-2.025-2.41-2.12-.072-.093-.578-.77-.578-1.468 0-.698.365-1.041.496-1.185.131-.144.286-.18.382-.18.096 0 .192.001.275.006.088.005.205-.033.32.245.12.288.408 1.002.445 1.076.037.075.061.163.013.26-.05.097-.075.158-.15.244-.075.086-.157.192-.224.258-.076.075-.155.157-.067.308.089.151.394.65 845 1.053.58.518 1.07.679 1.221.754.152.075.24.066.33-.038.09-.104.382-.444.484-.597.102-.152.204-.127.343-.076.14.051.884.417 1.036.493.152.076.253.114.29.177.038.064.038.37-.102.764z"/>
           </svg>
-          +966 53 108 6102
+          <span dir="ltr">+966 53 108 6102</span>
         </a>
       </div>
     </section>
 
   </main>
 
+  <!-- Mobile Floating Sticky Bar for LEAP Networking -->
   <aside aria-label="Quick Connect Bar" class="sm:hidden fixed bottom-3 left-3 right-3 z-50 glass-card rounded-xl p-2 flex items-center justify-around border border-slate-700/80 shadow-2xl">
     <a href="https://wa.me/966531086102" class="flex flex-col items-center gap-0.5 text-[10px] font-semibold text-brand-400">
       <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
         <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.97.54 1.78.818 2.796.819h.002c3.182 0 5.768-2.587 5.769-5.766.001-3.181-2.584-5.766-5.769-5.766zm3.376 8.21c-.14.394-.712.723-1.002.766-.279.043-.62.062-1.815-.433-1.423-.589-2.34-2.025-2.41-2.12-.072-.093-.578-.77-.578-1.468 0-.698.365-1.041.496-1.185.131-.144.286-.18.382-.18.096 0 .192.001.275.006.088.005.205-.033.32.245.12.288.408 1.002.445 1.076.037.075.061.163.013.26-.05.097-.075.158-.15.244-.075.086-.157.192-.224.258-.076.075-.155.157-.067.308.089.151.394.65 845 1.053.58.518 1.07.679 1.221.754.152.075.24.066.33-.038.09-.104.382-.444.484-.597.102-.152.204-.127.343-.076.14.051.884.417 1.036.493.152.076.253.114.29.177.038.064.038.37-.102.764z"/>
       </svg>
-      <span>WhatsApp</span>
+      <span data-i18n="mob_wa">WhatsApp</span>
     </a>
     <a href="https://www.linkedin.com/in/eng-osamahalmaliki/" class="flex flex-col items-center gap-0.5 text-[10px] font-semibold text-slate-300">
       <svg class="w-4 h-4 fill-current text-sky-400" viewBox="0 0 24 24">
@@ -808,19 +869,359 @@
       </svg>
       <span>LinkedIn</span>
     </a>
+    <a href="assets/resume.pdf" target="_blank" class="flex flex-col items-center gap-0.5 text-[10px] font-semibold text-slate-300">
+      <i data-lucide="file-text" class="w-4 h-4"></i>
+      <span data-i18n="btn_cv">CV</span>
+    </a>
     <button onclick="downloadVCard()" class="flex flex-col items-center gap-0.5 text-[10px] font-semibold text-accent-400">
       <i data-lucide="user-plus" class="w-4 h-4"></i>
-      <span>Save Contact</span>
+      <span data-i18n="mob_contact">Save</span>
     </button>
-    <a href="mailto:osamah.almaliki.a@gmail.com" class="flex flex-col items-center gap-0.5 text-[10px] font-semibold text-slate-300">
-      <i data-lucide="mail" class="w-4 h-4"></i>
-      <span>Email</span>
-    </a>
   </aside>
 
+  <!-- Complete Bilingual Localization Dictionary & App Scripts -->
   <script>
-    // Initialize Lucide Icons
-    lucide.createIcons();
+    const i18n = {
+      en: {
+        lang_btn: "العربية",
+        nav_brand: "Eng. Osama Almaliki",
+        avatar_role: "Electrical & Embedded Engineer",
+        nav_about: "About",
+        nav_experience: "Experience",
+        nav_projects: "Projects",
+        nav_skills: "Skills",
+        nav_credentials: "Credentials",
+        btn_save_contact: "Save Contact",
+        btn_cv: "CV",
+        badge_sce: "SCE Accredited #1206480",
+        badge_honors: "First-Class Honors (GPA 4.82/5.0)",
+        badge_location: "Riyadh, KSA",
+        hero_title_p1: "Eng. Osama Abdulwahid",
+        hero_title_p2: "Almaliki",
+        hero_subtitle: "Electrical Engineer | Automation, Power Infrastructure & Embedded Systems Specialist",
+        hero_desc: "Specializing in the convergence of industrial power infrastructure and intelligent automation. Experienced in designing IEC-compliant low-voltage/MCC distribution panels, implementing power protection schemes, and engineering embedded AI control architectures. Proven track record delivering solutions spanning deep-learning translation pipelines, computer-vision autonomous platforms, and grid-connected PV systems.",
+        btn_whatsapp: "Chat on WhatsApp",
+        btn_vcard: "Save vCard",
+        pillar1_title: "Power & LV Distribution",
+        pillar1_desc: "MCC, ATS, and APFC design conforming to IEC 60947-2 standards, protection coordination, and FAT testing.",
+        pillar2_title: "Embedded Systems & Robotics",
+        pillar2_desc: "Autonomous edge navigation, UART/microcontroller pipelines, real-time PID controls, and sensory acquisition.",
+        pillar3_title: "Applied Edge & Vision AI",
+        pillar3_desc: "BiLSTM and CNN architectures for sign language translation, low-latency image classification, and predictive optimization.",
+        exp_heading: "Industrial & Professional Experience",
+        exp_subheading: "Field operations, panel engineering, testing, and lab leadership.",
+        exp1_role: "Electrical Engineering Intern",
+        exp1_company: "Advanced Electric Factory (SAKIT)",
+        exp1_meta: "Jun 2025 – Aug 2025 | Riyadh, KSA",
+        exp1_b1: "<strong class=\"text-white\">Low-Voltage & MCC Panel Design:</strong> Engineered LV and Motor Control Center (MCC) panel layouts using EPLAN Electric P8 and AutoCAD in compliance with IEC 60947-2 standards.",
+        exp1_b2: "<strong class=\"text-white\">System Assembly & Wiring:</strong> Assembled and wired Automatic Transfer Switch (ATS) systems and Automatic Power Factor Correction (APFC) capacitor banks.",
+        exp1_b3: "<strong class=\"text-white\">Testing & Protection Coordination:</strong> Conducted Factory Acceptance Testing (FAT), circuit breaker trip curve evaluations, and protection coordination analyses.",
+        exp1_b4: "<strong class=\"text-white\">Quality Assurance:</strong> Performed quality control inspections on incoming sheet metal fabrications and final live-busbar panel assemblies.",
+        exp1_b5: "<strong class=\"text-white\">Cross-Disciplinary MEP Integration:</strong> Gained hands-on field exposure to Power Plant Control Systems and multi-disciplinary MEP interfaces.",
+        exp2_role: "Laboratory Technical Assistant – Control Systems",
+        exp2_company: "Islamic University of Madinah",
+        exp2_meta: "Mar 2025 – May 2025 | Al Madinah, KSA",
+        exp2_b1: "<strong class=\"text-white\">Facility Modernization:</strong> Collaborated with faculty leadership to redesign and upgrade the academic Control Systems Laboratory, earning a formal Letter of Appreciation.",
+        exp2_b2: "<strong class=\"text-white\">Testing & Calibration:</strong> Conducted operational validation tests and precision signal calibration across electromechanical test benches.",
+        exp2_b3: "<strong class=\"text-white\">Curriculum Demonstration:</strong> Demonstrated multi-variable closed-loop feedback systems and verified PID control loop behaviors for undergraduate engineering courses.",
+        exp3_role: "Administrative Assistant to the Manager",
+        exp3_company: "Bab Al Madinah Center",
+        exp3_meta: "Mar 2025 – Dec 2025 | Al Madinah, KSA",
+        exp3_b1: "<strong class=\"text-white\">Operational Workflow Optimization:</strong> Streamlined daily operations, resource tracking, and project scheduling for center management.",
+        exp3_b2: "<strong class=\"text-white\">Technical Documentation:</strong> Authored formal organizational correspondence, engineering reports, and executive presentations.",
+        exp3_b3: "<strong class=\"text-white\">Data Analytics & Logistics:</strong> Analyzed facility utilization data for budget planning and directed event/vendor logistics.",
+        proj_heading: "Engineering & Software Projects",
+        proj_subheading: "13 engineered prototypes across Deep Learning, Embedded Control, and Power Infrastructure.",
+        filter_all: "All (13)",
+        filter_ai: "AI & Vision",
+        filter_embedded: "Embedded & Robotics",
+        filter_power: "Power & Electronics",
+        p1_badge: "Senior Design / Team Lead",
+        p1_title: "AI for Accessibility: Real-Time Arabic Sign Language Translation",
+        p1_desc: "Translates dynamic ArSL gestures into natural Arabic text and synthesized speech in real-time to eliminate communication barriers.",
+        p1_res: "⚡ Result: 98.22% accuracy across 502 distinct ArSL signs using BiLSTM.",
+        p2_badge: "Co-Developer",
+        p2_title: "Smart Command Car: Voice-Controlled Embedded System",
+        p2_desc: "Standalone, zero-network autonomous vehicle navigation architecture driven by localized acoustic voice directives.",
+        p2_res: "⚡ Result: 88.4% recognition accuracy under noise; 650 ms end-to-end latency.",
+        p3_badge: "Team Leader",
+        p3_title: "Autonomous Vehicle Control: Self-Driving Car Prototype",
+        p3_desc: "Real-time lane tracking, obstacle handling, and traffic sign classification on a resource-constrained embedded robotic platform.",
+        p3_res: "⚡ Result: 85% lane-following accuracy and reliable STOP sign recognition.",
+        p4_badge: "Academic Design",
+        p4_title: "Design of 13.2 kW Grid-Connected Residential PV System",
+        p4_desc: "Sizing, protection schemes, and grid compliance for a 13.2 kW rooftop PV installation in Riyadh following SEC requirements.",
+        p4_res: "⚡ Result: Full electrical schematics, IEC 60364 cable sizing & IEC 62116 anti-islanding.",
+        p5_badge: "Individual Project",
+        p5_title: "AI Healthcare: CNN-Based Fall Detection System",
+        p5_desc: "Non-intrusive fall detection for elderly care using static camera feeds and deep convolutional neural networks without wearables.",
+        p5_res: "⚡ Result: 97.3% classification accuracy with 100% recall (zero missed falls).",
+        p6_badge: "Co-Developer",
+        p6_title: "AI for Fitness: Neural Network Calorie Burn Prediction",
+        p6_desc: "Predicts exercise caloric expenditure based on physiological telemetry with an interactive interface.",
+        p6_res: "⚡ Result: Mean Absolute Error (MAE) of 0.44 kcal, outperforming XGBoost.",
+        p7_badge: "Individual Project",
+        p7_title: "AI Smart Home Optimization Using Genetic Algorithm",
+        p7_desc: "Multi-variable 24-hour appliance scheduling to maximize electrical efficiency while maintaining user comfort.",
+        p7_res: "⚡ Result: Optimal schedules for HVAC, lighting & shading across Peak Summer/Winter.",
+        p8_badge: "Individual Project",
+        p8_title: "AI Robotics: Fuzzy Logic Controller for Line Tracking",
+        p8_desc: "Smooth trajectory tracking and fast dynamic steering stabilization under non-linear robotic error states.",
+        p8_res: "⚡ Result: Closed-loop corrective steering verified with rapid error convergence.",
+        p9_badge: "Team Member",
+        p9_title: "Microprocessor Project: Small CNC Plotter",
+        p9_desc: "Automated 2D precision drawing and rapid prototyping using custom embedded microcontrollers and stepper drives.",
+        p9_res: "⚡ Result: Maintained drafting accuracy within ±0.1 mm tolerance limits.",
+        p10_badge: "Team Member",
+        p10_title: "Saher Pro: Average Speed Monitoring System",
+        p10_desc: "Eliminates localized radar evasion through point-to-point transit calculation using sensory trigger logic.",
+        p10_res: "⚡ Result: Automated transit-time registration and violation flagging on dual-sensor rig.",
+        p11_badge: "Co-Designer",
+        p11_title: "Electromagnetic Field Theory: Metal Detector",
+        p11_desc: "Metallic object detection through electromagnetic induction oscillation perturbation and audio frequency switching.",
+        p11_res: "⚡ Result: Instant acoustic alerts upon target proximity via inductive perturbation.",
+        p12_badge: "Team Member",
+        p12_title: "Electronics Project: 555 Timer Rain Detector",
+        p12_desc: "Low-power automated moisture detection with noise-filtering switching circuitry.",
+        p12_res: "⚡ Result: Fast sensory response and noise filtering calibrated for simulated precipitation.",
+        p13_badge: "Team Member",
+        p13_title: "Digital Logic Design: Heat & Gas Alarm System",
+        p13_desc: "Multi-hazard industrial safety monitoring for flammable gas presence and thermal thresholds via discrete logic.",
+        p13_res: "⚡ Result: Validated hardware logic gate hazard detection and alarm triggering.",
+        skills_heading: "Technical Competencies & Standards",
+        skills_subheading: "Categorized toolsets, frameworks, and engineering standards.",
+        skill_cat1: "Languages & Frameworks",
+        skill_cat2: "Hardware & Microcontrollers",
+        skill_cat3: "Engineering CAD & Software",
+        skill_cat4: "Standards & Power Systems",
+        cred_heading: "Education & Verified Credentials",
+        cred_subheading: "Academic foundation and industry certifications.",
+        degree_type: "Undergraduate Degree",
+        degree_title: "Bachelor of Science in Electrical and Electronics Engineering",
+        degree_meta: "Islamic University of Madinah (Sep 2021 – Jan 2026)",
+        degree_gpa: "GPA: 4.82 / 5.0",
+        degree_honors: "First-Class Honors",
+        degree_clubs: "Active Member: Entrepreneurship Club • Electrical Engineering Club",
+        certs_title: "Key Certifications & Continuous Training",
+        cert1_title: "Supervised Machine Learning: Regression & Classification",
+        cert1_meta: "DeepLearning.AI / Stanford Univ • Jan 2026",
+        cert2_title: "Lighting Design Using DIALux",
+        cert2_meta: "Saudi Council of Engineers (SCE) • Jan 2026",
+        cert3_title: "Introduction to OSHA: Safety Standards",
+        cert3_meta: "Coursera • Feb 2026",
+        cert4_title: "AXIS Site Designer Simulation",
+        cert4_meta: "Axis Communications • Jul 2026",
+        cert5_title: "Introduction to Cybersecurity & Networking",
+        cert5_meta: "Cisco • Jun–Jul 2026",
+        cert6_title: "Foundations of Project Management",
+        cert6_meta: "Google • Dec 2025",
+        cert7_title: "Learning Industrial Automation",
+        cert7_meta: "LinkedIn Learning • Nov 2025",
+        cert8_title: "AutoCAD for Beginners: Blueprints & Schematics",
+        cert8_meta: "Coursera • Jul 2025",
+        cert9_title: "Code Foundation for ROS",
+        cert9_meta: "The Construct SIM SL • Jun 2025",
+        cert10_title: "Python Specialization (5 Credentials)",
+        cert10_meta: "University of Michigan • 2024–2025",
+        cert10_sub: "OOP, Data Processing, Functions",
+        cert11_title: "Robotics Challenge Finalist",
+        cert11_meta: "King Abdulaziz University • Feb 2025",
+        cert12_title: "Ethics in Engineering",
+        cert12_meta: "University of Michigan • Mar 2024",
+        footer_title: "Let's Connect",
+        footer_desc: "Open for discussions in power distribution, automated edge systems, and technical engineering roles in Riyadh.",
+        mob_wa: "WhatsApp",
+        mob_contact: "Save"
+      },
+      ar: {
+        lang_btn: "English",
+        nav_brand: "م. أسامة المليكي",
+        avatar_role: "مهندس كهرباء وأنظمة مدمجة",
+        nav_about: "نبذة عني",
+        nav_experience: "الخبرات المهنية",
+        nav_projects: "المشاريع",
+        nav_skills: "المهارات والمعايير",
+        nav_credentials: "المؤهلات والشهادات",
+        btn_save_contact: "حفظ جهة الاتصال",
+        btn_cv: "السيرة الذاتية",
+        badge_sce: "معتمد من الهيئة السعودية للمهندسين #1206480",
+        badge_honors: "مرتبة الشرف الأولى (معدل 4.82 من 5.0)",
+        badge_location: "الرياض، المملكة العربية السعودية",
+        hero_title_p1: "المهندس أسامة عبد الواحد",
+        hero_title_p2: "المليكي",
+        hero_subtitle: "مهندس كهربائي | متخصص في الأتمتة الذكية، البنية التحتية للطاقة والأنظمة المدمجة",
+        hero_desc: "مهندس كهربائي معتمد من الهيئة السعودية للمهندسين ومتخرج بمرتبة الشرف الأولى، متخصص في دمج البنية التحتية للطاقة الكهربائية مع تقنيات الأتمتة الذكية. متمكن من تصميم لوحات التوزيع والتحكم في المحركات (LV/MCC) وفق معايير IEC، وتنسيق أنظمة الحماية الكهربائية، وهندسة أنظمة التحكم المدمجة بالذكاء الاصطناعي، مع سجل حافل بإنجاز مشاريع متقدمة في معالجة الإشارات، المركبات الذاتية القيادة، وأنظمة الطاقة المتجددة.",
+        btn_whatsapp: "تواصل عبر واتساب",
+        btn_vcard: "حفظ البطاقة الرقمية",
+        pillar1_title: "توزيع الطاقة والجهد المنخفض",
+        pillar1_desc: "تصميم لوحات MCC و ATS وبنوك المكثفات APFC وفق معايير IEC 60947-2، ودراسات التنسيق الوقائي واختبارات FAT.",
+        pillar2_title: "الأنظمة المدمجة والروبوتات",
+        pillar2_desc: "أنظمة التوجيه الذاتي، بروتوكولات الاتصال UART، خوارزميات التحكم اللحظي PID، ومعالجة قراءات الحساسات.",
+        pillar3_title: "الذكاء الاصطناعي والرؤية الحاسوبية",
+        pillar3_desc: "نماذج التعلم العميق BiLSTM و CNN لترجمة لغة الإشارة والتصنيف الصوري والتنبؤ بالأداء وتحسين كفاءة الطاقة.",
+        exp_heading: "الخبرات المهنية والميدانية",
+        exp_subheading: "تصميم لوحات التوزيع والتحكم، الفحص والاختبار الميداني، والتطوير المخبري.",
+        exp1_role: "مهندس كهربائي متدرب",
+        exp1_company: "مصنع الكهرباء المتقدمة (سكيت - SAKIT)",
+        exp1_meta: "يونيو 2025 – أغسطس 2025 | الرياض، السعودية",
+        exp1_b1: "<strong class=\"text-white\">تصميم لوحات الجهد المنخفض و MCC:</strong> تصميم المخططات الكهربائية للوحات التوزيع والتحكم بالمحركات باستخدام EPLAN Electric P8 و AutoCAD وفق معايير IEC 60947-2.",
+        exp1_b2: "<strong class=\"text-white\">تجميع وتوصيل الأنظمة:</strong> تجميع وتمديد لوحات التحويل الأوتوماتيكي (ATS) وبنوك تحسين معامل القدرة (APFC).",
+        exp1_b3: "<strong class=\"text-white\">الاختبارات والتنسيق الوقائي:</strong> إجراء اختبارات قبول المصنع (FAT)، وتقييم منحنيات فصل القواطع، ودراسات التنسيق الوقائي للحماية.",
+        exp1_b4: "<strong class=\"text-white\">مراقبة الجودة:</strong> فحص وتدقيق هياكل الألواح المعدنية الواردة وجودة تجميع القضبان النحاسية الحية (Busbars).",
+        exp1_b5: "<strong class=\"text-white\">التكامل الهندسي MEP:</strong> اكتساب خبرة ميدانية في أنظمة التحكم بمحطات الطاقة والتنسيق الهندسي متعدّد التخصصات.",
+        exp2_role: "مساعد تقني لمختبر أنظمة التحكم",
+        exp2_company: "الجامعة الإسلامية بالمدينة المنورة",
+        exp2_meta: "مارس 2025 – مايو 2025 | المدينة المنورة، السعودية",
+        exp2_b1: "<strong class=\"text-white\">تطوير وتحديث المعمل:</strong> المساهمة في إعادة تصميم وتحديث مختبر أنظمة التحكم الأكاديمي، والحصول على خطاب شكر وتقدير رسمي.",
+        exp2_b2: "<strong class=\"text-white\">الاختبار والمعايرة:</strong> إجراء اختبارات التحقق التشغيلي ومعايرة الإشارات عبر منصات الاختبار الكهروميكانيكية.",
+        exp2_b3: "<strong class=\"text-white\">التطبيق العملي للتحكم:</strong> تطبيق واختبار أنظمة التغذية الراجعة متعددة المتغيرات وسلوكيات التحكم التناسبي التكاملي التفاضلي (PID).",
+        exp3_role: "مساعد إداري لمدير المركز",
+        exp3_company: "مركز باب المدينة",
+        exp3_meta: "مارس 2025 – ديسمبر 2025 | المدينة المنورة، السعودية",
+        exp3_b1: "<strong class=\"text-white\">تحسين العمليات التشغيلية:</strong> تنظيم سير العمل الإداري اليومي، وتتبع الموارد وتوزيع الجداول التشغيلية.",
+        exp3_b2: "<strong class=\"text-white\">التوثيق الهندسي والإداري:</strong> إعداد المراسلات الرسمية والتقارير الهندسية الدورية والعروض التقديمية للإدارة.",
+        exp3_b3: "<strong class=\"text-white\">تحليل البيانات واللوجستيات:</strong> جمع وتحليل بيانات المرافق لدعم قرارات التخطيط وإدارة الاتصالات مع الجهات والشركاء.",
+        proj_heading: "المشاريع الهندسية والبرمجية",
+        proj_subheading: "13 نموذجاً ومشروعاً تطبيقياً في الذكاء الاصطناعي، الأنظمة المدمجة، والبنية التحتية للطاقة.",
+        filter_all: "الكل (13)",
+        filter_ai: "الذكاء الاصطناعي والرؤية",
+        filter_embedded: "الأنظمة المدمجة والروبوتات",
+        filter_power: "الطاقة والإلكترونيات",
+        p1_badge: "مشروع التخرج / قائد الفريق",
+        p1_title: "الذكاء الاصطناعي لخدمة المجتمع: ترجمة لغة الإشارة العربية الفورية",
+        p1_desc: "نظام ذكي متكامل لترجمة إشارات لغة الإشارة العربية اللحظية إلى نصوص مقروءة وصوت مسموع لكسر حواجز التواصل مع فئة الصم.",
+        p1_res: "⚡ النتيجة: دقة تمييز بلغت 98.22% عبر 502 إشارة لغة إشارة عربية باستخدام شبكات BiLSTM.",
+        p2_badge: "مطور مشارك",
+        p2_title: "المركبة الذكية: نظام مدمج للتحكم الصوتي اللحظي",
+        p2_desc: "بنية مستقلة بالكامل للملاحة والتحكم بالمركبات عبر الأوامر الصوتية المحلية دون الحاجة لأي اتصال بالإنترنت.",
+        p2_res: "⚡ النتيجة: دقة تعرف صوتي بنسبة 88.4% وزمن استجابة فائق السرعة يبلغ 650 مللي ثانية.",
+        p3_badge: "قائد الفريق",
+        p3_title: "التحكم في المركبات الذاتية: نموذج سيارة ذاتية القيادة",
+        p3_desc: "تتبع المسارات المرورية في الوقت الحقيقي، وتفادي العوائق وتصنيف الشاخصات المرورية عبر منصة روبوتية مدمجة.",
+        p3_res: "⚡ النتيجة: دقة تتبع للمسارات بنسبة 85% مع تمييز دقيق لإشارات التوقف (STOP).",
+        p4_badge: "مشروع أكاديمي متقدم",
+        p4_title: "تصميم نظام طاقة شمسية كهروضوئية سكني متصل بالشبكة بقدرة 13.2 كيلوواط",
+        p4_desc: "حساب المقاسات واختيار الحمايات الهندسية لمشروع طاقة شمسية فوق الأسطح بالرياض وفق تنظيمات شركة الكهرباء السعودية.",
+        p4_res: "⚡ النتيجة: تسليم المخططات والمقاسات طبقاً لمعايير IEC 60364 و IEC 62116.",
+        p5_badge: "مشروع فردي",
+        p5_title: "الذكاء الاصطناعي الطبي: نظام كشف السقوط لكبار السن باستخدام CNN",
+        p5_desc: "نظام حماية ومراقبة ذكي لكشف حالات السقوط عبر الكاميرات الثابتة دون الحاجة لارتداء أي أجهزة استشعار.",
+        p5_res: "⚡ النتيجة: دقة تصنيف بلغت 97.3% مع حساسية استرجاع 100% (صفر حالات سقوط مفقودة).",
+        p6_badge: "مطور مشارك",
+        p6_title: "الذكاء الاصطناعي الرياضي: شبكة عصبية للتنبؤ باستهلاك السعرات الحرارية",
+        p6_desc: "نموذج تعلم عميق لتقدير الطاقة المبذولة أثناء النشاط البدني بدقة عالية عبر البيانات الحيوية.",
+        p6_res: "⚡ النتيجة: متوسط خطأ مطلق (MAE) ضئيل جداً بمقدار 0.44 سعرة حرارية متفوقاً على خوارزميات XGBoost.",
+        p7_badge: "مشروع فردي",
+        p7_title: "تحسين كفاءة المنازل الذكية باستخدام الخوارزميات الجينية (GA)",
+        p7_desc: "جدولة تشغيل الأجهزة الكهربائية على مدار 24 ساعة لتقليل فاتورة الكهرباء مع الحفاظ التام على راحة المستخدم.",
+        p7_res: "⚡ النتيجة: إنتاج جداول تشغيل مثالية لأنظمة التكييف والإضاءة في فترات ذروة الصيف والشتاء.",
+        p8_badge: "مشروع فردي",
+        p8_title: "روبوتات الذكاء الاصطناعي: متحكم المنطق الضبابي لتتبع المسار",
+        p8_desc: "نظام تحكم ديناميكي عالي الاستقرار لتوجيه الروبوتات وتعديل زوايا الانحراف الحادة بسلاسة.",
+        p8_res: "⚡ النتيجة: استعادة دقيقة وثابتة للمسار الصحيح عند الانحرافات اللحظية الكبيرة.",
+        p9_badge: "عضو الفريق",
+        p9_title: "مشروع المعالجات الدقيقة: راسم 2D CNC مصغر",
+        p9_desc: "نظام رسم وتخطيط آلي ثنائي الأبعاد عالي الدقة يعتمد على متحكمات Arduino ومحركات الخطوة وتفسير كود G-Code.",
+        p9_res: "⚡ النتيجة: المحافظة على دقة ميكانيكية متناهية ضمن نطاق تفاوت ±0.1 مم.",
+        p10_badge: "عضو الفريق",
+        p10_title: "ساهر برو: نظام مراقبة وحساب متوسط السرعة للسلامة المرورية",
+        p10_desc: "إلغاء أسلوب تفادي الرادارات التقليدية عبر قياس وحساب متوسط السرعة بين نقطتين استشعار.",
+        p10_res: "⚡ النتيجة: تسجيل آلي لحظي لزمن العبور ورصد المخالفات السرعية بنجاح.",
+        p11_badge: "مصمم مشارك",
+        p11_title: "النظرية الكهرومغناطيسية: جهاز كاشف المعادن التناظري",
+        p11_desc: "كشف الأجسام المعدنية المغمورة اعتماداً على اضطراب التردد الكهرومغناطيسي لملف الحث.",
+        p11_res: "⚡ النتيجة: توليد تنبيهات صوتية فورية متناسبة مع شدة اقتراب العنصر المعدني.",
+        p12_badge: "عضو الفريق",
+        p12_title: "مشروع الإلكترونيات: إنذار كاشف المطر بمؤقت 555",
+        p12_desc: "دائرة استشعار منخفضة الاستهلاك لاكتشاف قطرات المياه مع دارة تنقية من الضوضاء الكهربائية.",
+        p12_res: "⚡ النتيجة: استجابة حسية فورية وإطلاق إنذار تنبيهي موثوق عند هطول الأمطار.",
+        p13_badge: "عضو الفريق",
+        p13_title: "التصميم المنطقي الرقمي: نظام إنذار تسرب الغاز والحرارة",
+        p13_desc: "نظام سلامة صناعي لمراقبة الغازات القابلة للاشتعال والارتفاع الحراري المفاجئ باستخدام البوابات المنطقية المنفصلة.",
+        p13_res: "⚡ النتيجة: التحقق الميداني من دقة استشعار المخاطر وإطلاق الإنذارات الآلية.",
+        skills_heading: "الكفاءات التقنية والمعايير الهندسية",
+        skills_subheading: "الأدوات البرمجية، المنصات الهندسية، والمعايير القياسية المعتمدة.",
+        skill_cat1: "لغات البرمجة وأطر العمل",
+        skill_cat2: "العتاد الصلب والمتحكمات المدمجة",
+        skill_cat3: "البرامج الهندسية والتصميم (CAD)",
+        skill_cat4: "المعايير القياسية وأنظمة الطاقة",
+        cred_heading: "المؤهلات الأكاديمية والشهادات المهنية",
+        cred_subheading: "الدرجة العلمية المعتمدة والشهادات الاحترافية التخصصية.",
+        degree_type: "المؤهل الجامعي",
+        degree_title: "بكالوريوس العلوم في الهندسة الكهربائية والإلكترونية",
+        degree_meta: "الجامعة الإسلامية بالمدينة المنورة (سبتمبر 2021 – يناير 2026)",
+        degree_gpa: "المعدل التراكمي: 4.82 من 5.0",
+        degree_honors: "مرتبة الشرف الأولى",
+        degree_clubs: "عضو نشط: نادي ريادة الأعمال • نادي الهندسة الكهربائية",
+        certs_title: "أبرز الشهادات المهنية والتطوير المستمر",
+        cert1_title: "التعلم الآلي الموجه: الانحدار والتصنيف",
+        cert1_meta: "DeepLearning.AI / جامعة ستانفورد • يناير 2026",
+        cert2_title: "تصميم الإنارة الكهربائية باستخدام DIALux",
+        cert2_meta: "الهيئة السعودية للمهندسين (SCE) • يناير 2026",
+        cert3_title: "مقدمة في معايير السلامة والصحة المهنية OSHA",
+        cert3_meta: "منصة كورس Leonardo / Coursera • فبراير 2026",
+        cert4_title: "محاكاة وتصميم كاميرات المراقبة AXIS Site Designer",
+        cert4_meta: "شركة Axis Communications • يوليو 2026",
+        cert5_title: "مقدمة في الأمن السيبراني وأساسيات الشبكات",
+        cert5_meta: "أكاديمية سيسكو (Cisco) • يونيو–يوليو 2026",
+        cert6_title: "أساسيات إدارة المشاريع الاحترافية",
+        cert6_meta: "شركة جوجل (Google) • ديسمبر 2025",
+        cert7_title: "الأتمتة والتحكم الصناعي",
+        cert7_meta: "منصة لينكد إن للتعلم • نوفمبر 2025",
+        cert8_title: "أوتوكاد للمبتدئين: المخططات والرسومات الهندسية",
+        cert8_meta: "Coursera • يوليو 2025",
+        cert9_title: "أسس البرمجة لنظام تشغيل الروبوتات (ROS)",
+        cert9_meta: "The Construct SIM SL • يونيو 2025",
+        cert10_title: "تخصص لغة بايثون المتقدم (5 شهادات)",
+        cert10_meta: "جامعة ميشيغان • 2024–2025",
+        cert10_sub: "البرمجة كائنية التوجه، معالجة البيانات، والوظائف المتقدمة",
+        cert11_title: "المتأهل للتصفيات النهائية في تحدي الروبوتات",
+        cert11_meta: "جامعة الملك عبد العزيز • فبراير 2025",
+        cert12_title: "أخلاقيات الممارسة الهندسية",
+        cert12_meta: "جامعة ميشيغان • مارس 2024",
+        footer_title: "لنتواصل",
+        footer_desc: "متاح للمناقشات المهنية وفرص التعاون في مجالات توزيع الطاقة، الأتمتة المدمجة، والوظائف الهندسية في الرياض.",
+        mob_wa: "واتساب",
+        mob_contact: "حفظ"
+      }
+    };
+
+    let currentLang = localStorage.getItem("preferred_lang") || "en";
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem("preferred_lang", lang);
+
+      const html = document.documentElement;
+      html.setAttribute("lang", lang);
+      html.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+
+      const btnText = document.getElementById("lang-btn-text");
+      if (btnText) {
+        btnText.textContent = i18n[lang].lang_btn;
+      }
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (i18n[lang] && i18n[lang][key]) {
+          el.innerHTML = i18n[lang][key];
+        }
+      });
+
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    }
+
+    function toggleLanguage() {
+      const nextLang = currentLang === "en" ? "ar" : "en";
+      setLanguage(nextLang);
+    }
+
+    // Initialize Language & Icons on Page Load
+    document.addEventListener("DOMContentLoaded", () => {
+      setLanguage(currentLang);
+    });
 
     // Project Category Filtering
     function filterProjects(category) {
@@ -845,7 +1246,7 @@
       });
     }
 
-    // Dynamic vCard Generation (.vcf)
+    // Dynamic vCard (.vcf) Generator
     function downloadVCard() {
       const vCardData = `BEGIN:VCARD
 VERSION:3.0
@@ -855,7 +1256,7 @@ ORG:Electrical & Embedded Systems Engineer
 TITLE:SCE-Accredited Electrical Engineer
 TEL;TYPE=CELL,VOICE:+966531086102
 EMAIL;TYPE=INTERNET,PREF:osamah.almaliki.a@gmail.com
-URL:https://www.linkedin.com/in/eng-osamahalmaliki/
+URL:https://08osa.github.io
 ADR;TYPE=WORK,POSTAL,PARCEL:;;Riyadh;;;Saudi Arabia
 NOTE:First-Class Honors Electrical Engineer (GPA 4.82/5.0) | SCE ID: 1206480
 END:VCARD`;
